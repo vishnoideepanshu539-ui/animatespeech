@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Accent Animated Speech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Animated Speech</h1>
+        
+        <!-- Animated Avatar with Dynamic Theme Face -->
+        <div class="avatar-container">
+            <svg id="avatar-svg" class="avatar" viewBox="0 0 200 200" width="140" height="140">
+                <!-- Face (Color changes dynamically) -->
+                <circle id="face" cx="100" cy="100" r="80" fill="#4f46e5" />
+                <!-- Eyes -->
+                <circle cx="70" cy="80" r="10" fill="#ffffff" />
+                <circle id="left-pupil" cx="70" cy="80" r="5" fill="#000000" />
+                <circle cx="130" cy="80" r="10" fill="#ffffff" />
+                <circle id="right-pupil" cx="130" cy="80" r="5" fill="#000000" />
+                <!-- Mouth (Animated) -->
+                <path id="mouth" d="M 70 130 Q 100 130 130 130" stroke="#ffffff" stroke-width="8" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div id="accent-badge" class="badge">Default</div>
+        </div>
+
+        <textarea id="text-input" placeholder="Type text here to speak..."></textarea>
+        
+        <div class="controls">
+            <!-- Voice Accent Selection -->
+            <div class="control-group">
+                <label for="voice-select">Voice Accent Profile:</label>
+                <select id="voice-select">
+                    <option value="">Detecting System Accents...</option>
+                </select>
+            </div>
+
+            <!-- Voice Pitch Controls -->
+            <div class="control-group slider-row">
+                <div>
+                    <label for="pitch">Pitch (Tone):</label>
+                    <span id="pitch-val">Normal</span>
+                </div>
+                <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+            </div>
+
+            <!-- Voice Speed Controls -->
+            <div class="control-group slider-row">
+                <div>
+                    <label for="speed">Speed (Tempo):</label>
+                    <span id="speed-val">1.0x</span>
+                </div>
+                <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
+            </div>
+            
+            <!-- Button Group for Speak and Download -->
+            <div class="button-group">
+                <button id="speak-btn">Speak & Animate</button>
+                <button id="download-btn">Download MP3</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #38bdf8;
+}
+
+/* Avatar Styling */
+.avatar-container {
+    margin: 20px 0;
+    position: relative;
+    display: inline-block;
+}
+
+.badge {
+    background: #334155;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+/* Speaking Animation Class */
+.talking #mouth {
+    /* Uses dynamic --talk-speed computed by javascript */
+    animation: talk var(--talk-speed, 0.25s) infinite alternate;
+}
+
+@keyframes talk {
+    0% {
+        d: path("M 70 130 Q 100 130 130 130"); /* Closed mouth */
+    }
+    100% {
+        d: path("M 70 120 Q 100 160 130 120"); /* Wide open mouth */
+    }
+}
+
+/* Form elements */
+textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    resize: none;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+.slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.slider-row div {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Buttons and Action Layout */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.button-group button {
+    flex: 1;
+}
+
+button {
+    color: #0f172a;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#speak-btn {
+    background: #38bdf8;
+}
+
+#speak-btn:hover {
+    background: #0ea5e9;
+}
+
+#download-btn {
+    background: #10b981;
+    color: white;
+}
+
+#download-btn:hover {
+    background: #059669;
+}
